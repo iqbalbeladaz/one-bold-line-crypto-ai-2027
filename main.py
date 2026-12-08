@@ -18,8 +18,8 @@ ENTRY = (
 def main() -> None:
     if not (1 <= len(ENTRY) <= 200) or not ENTRY.strip():
         raise ValueError("entry must be 1-200 characters and not only whitespace")
-    if "\n" in ENTRY:
-        raise ValueError("entry must be a single line")
+    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+        raise ValueError("entry must be one trimmed line, exactly as judged")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
